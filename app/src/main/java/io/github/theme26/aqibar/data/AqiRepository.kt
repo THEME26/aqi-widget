@@ -8,6 +8,7 @@ import io.github.theme26.aqibar.core.AqiState
 import io.github.theme26.aqibar.core.AreaStat
 import io.github.theme26.aqibar.core.Freshness
 import io.github.theme26.aqibar.core.FreshnessRule
+import org.json.JSONException
 import java.io.IOException
 import java.net.SocketTimeoutException
 import java.net.UnknownHostException
@@ -244,6 +245,8 @@ class AqiRepository(private val ctx: Context) {
                 ctx.getString(R.string.err_http, m)
             m.contains("no AQI", ignoreCase = true) ->
                 ctx.getString(R.string.err_no_aqi)
+            e is JSONException ->
+                ctx.getString(R.string.err_payload)
             m.contains("recalc failed", ignoreCase = true) ->
                 ctx.getString(R.string.err_recalc, m)
             e is SocketTimeoutException -> ctx.getString(R.string.err_timeout, host)

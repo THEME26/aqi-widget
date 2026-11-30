@@ -125,7 +125,7 @@ object WaqiApi {
                 URLEncoder.encode(token, "UTF-8"),
             )
             try {
-                val j = JSONObject(get(url, 5_000, 8_000))
+                val j = JSONObject(JsonSanitizer.clean(get(url, 5_000, 8_000)))
                 if (j.optString("status") != "ok") throw ApiException("bounds: ${j.opt("data")}")
                 val list = parseBounds(j)
                 if (list.size > best.size) best = list
@@ -159,7 +159,7 @@ object WaqiApi {
                 "${e.javaClass.simpleName}: ${e.message.orEmpty().take(60)}"
         }
         return try {
-            val j = JSONObject(body)
+            val j = JSONObject(JsonSanitizer.clean(body))
             if (j.optString("status") != "ok") throw ApiException("search: ${j.opt("data")}")
             val arr = j.optJSONArray("data")
                 ?: return emptyList<StationPick.Raw>() to "search: no data"
@@ -232,7 +232,7 @@ object WaqiApi {
         if (uid <= 0) return Rec(-1, "", "no station uid")
         return try {
             val url = FEED_BY_UID.format(Locale.US, uid, URLEncoder.encode(token, "UTF-8"))
-            val s = sampleOf(JSONObject(get(url, 6_000, 8_000)))
+            val s = sampleOf(JSONObject(JsonSanitizer.clean(get(url, 6_000, 8_000))))
             Rec(s.recalc.aqi, s.observed, "")
         } catch (e: ApiException) {
             Rec(-1, "", e.message.orEmpty())
@@ -300,7 +300,7 @@ object WaqiApi {
                 throw ApiException("HTTP $code $detail")
             }
             val body = conn.inputStream.bufferedReader().use { it.readText() }
-            parseRecalc(JSONObject(body))
+            parseRecalc(JSONObject(JsonSanitizer.clean(body)))
         } finally {
             conn.disconnect()
         }

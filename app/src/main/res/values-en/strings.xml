@@ -291,4 +291,5 @@
     <string name="shortcut_settings_long">Open settings</string>
     <string name="shortcut_reading_short">AQI %1$d</string>
     <string name="shortcut_reading_long">%1$d · %2$s</string>
+    <string name="err_payload">The source sent a reading this app could not parse. Retry once, or switch to the other source in settings.</string>
 </resources>

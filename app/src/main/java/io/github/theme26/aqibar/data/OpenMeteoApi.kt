@@ -60,11 +60,15 @@ object OpenMeteoApi {
                 throw ApiException("HTTP $code $detail")
             }
             val body = conn.inputStream.bufferedReader().use { it.readText() }
-            parse(JSONObject(body), standard)
+            parseBody(body, standard)
         } finally {
             conn.disconnect()
         }
     }
+
+    /** 供测试直接喂报文：清洗掉 NaN 后仍应得出读数，而不是整份失败。 */
+    internal fun parseBody(body: String, standard: AqiStandard = AqiStandard.US): AqiState =
+        parse(JSONObject(JsonSanitizer.clean(body)), standard)
 
     private fun parse(j: JSONObject, standard: AqiStandard): AqiState {
         if (j.optBoolean("error", false)) {

@@ -1,0 +1,3 @@
+Open-Meteo writes a bare `NaN` into grid cells it has no data for — usually a pollutant the model does not carry at that point. `NaN` is not valid JSON, so the parser rejected the whole response and the app showed *Forbidden numeric value: NaN* instead of a reading.
+
+A missing value is now treated as missing: the field is dropped and the AQI is computed from the pollutants that did arrive. One gap no longer costs the whole refresh.

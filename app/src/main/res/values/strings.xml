@@ -297,4 +297,5 @@
     <string name="shortcut_settings_long">打开设置</string>
     <string name="shortcut_reading_short">AQI %1$d</string>
     <string name="shortcut_reading_long">%1$d · %2$s</string>
+    <string name="err_payload">数据源返回了一份无法解析的读数。重试一次，或在设置里临时切换到另一个数据源。</string>
 </resources>
